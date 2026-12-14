@@ -1,0 +1,105 @@
+# Tilmech - multilingual ticket triage for Central Asian support desks.
+# `forge register` replaces app.id with your own app ID.
+modules:
+  # 1. Issue panel in Jira / Jira Service Management (UI Kit)
+  jira:issuePanel:
+    - key: tilmech-issue-panel
+      resource: panel
+      resolver:
+        function: panel-resolver
+      render: native
+      title: Tilmech - ticket interpreter
+      icon: resource:icons;tilmech.svg
+
+  # 2. Rovo agent that agents can chat with from any ticket
+  rovo:agent:
+    - key: tilmech-agent
+      name: Tilmech Ticket Interpreter
+      description: Understands support tickets written in Kyrgyz, Russian, Uzbek, Kazakh, Tajik or English. Translates, summarises, triages and drafts replies in the customer's language.
+      prompt: resource:agent-prompt;prompt.txt
+      conversationStarters:
+        - Analyse this ticket and tell me what the customer wants
+        - Is this ticket fraud or abuse?
+        - Draft a reply in the customer's language
+        - Add a triage note to this ticket
+      actions:
+        - analyse-ticket
+        - post-triage-note
+
+  action:
+    - key: analyse-ticket
+      name: Analyse multilingual ticket
+      function: analyse-ticket-fn
+      actionVerb: GET
+      description: |
+        Detects the language of a Jira or Jira Service Management ticket (Kyrgyz, Russian,
+        Uzbek, Kazakh, Tajik, English), returns an English summary and translation,
+        category, urgency, abuse/fraud/personal-data flags and a suggested reply in the
+        customer's language. Use whenever the user asks about a ticket's content,
+        language, urgency or wants a reply drafted.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: The key of the ticket, for example SUP-42. If omitted, the ticket currently open is used.
+        refresh:
+          title: Refresh
+          type: boolean
+          required: false
+          description: Set to true to re-run the analysis instead of using the cached result.
+    - key: post-triage-note
+      name: Add triage note to ticket
+      function: post-triage-note-fn
+      actionVerb: CREATE
+      description: |
+        Adds the triage analysis (translation, summary, urgency, flags, suggested reply)
+        to the ticket as an internal note that the customer cannot see.
+        Only use when the user explicitly asks to add or save a note.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: The key of the ticket, for example SUP-42. If omitted, the ticket currently open is used.
+
+  # 3. Auto-triage every new ticket (labels + internal note for fraud/critical)
+  trigger:
+    - key: tilmech-on-issue-created
+      function: on-issue-created-fn
+      events:
+        - avi:jira:created:issue
+
+  # 4. Forge LLMs (runs on Atlassian, no third-party API keys)
+  llm:
+    - key: tilmech-llm
+      model:
+        - claude
+
+  function:
+    - key: panel-resolver
+      handler: index.handler
+    - key: analyse-ticket-fn
+      handler: index.analyseTicketAction
+    - key: post-triage-note-fn
+      handler: index.postTriageNoteAction
+    - key: on-issue-created-fn
+      handler: index.onIssueCreated
+
+resources:
+  - key: panel
+    path: src/frontend/index.jsx
+  - key: icons
+    path: static/icons
+  - key: agent-prompt
+    path: prompts
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000  # placeholder, replaced by `forge register`
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
