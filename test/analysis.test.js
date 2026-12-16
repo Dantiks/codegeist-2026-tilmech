@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  extractJson, responseText, normaliseAnalysis, mergeAnalysis, heuristicAnalysis, labelsFor, analysisToAdf,
+  extractJson, responseText, normaliseAnalysis, mergeAnalysis, heuristicAnalysis, labelsFor, analysisToAdf, isUsableReply,
 } from '../src/lib/analysis.js';
 import { detectLanguage } from '../src/lib/langDetect.js';
 import { scanSignals } from '../src/lib/signals.js';
@@ -85,4 +85,13 @@ test('ADF round trip', () => {
   assert.equal(cleanText(adfToText(adf)), 'Line one\nLine two\nSecond paragraph');
   const jiraDesc = { type: 'doc', content: [{ type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'item' }] }] }] }] };
   assert.equal(cleanText(adfToText(jiraDesc)), '- item');
+});
+
+test('isUsableReply rejects stubs and accepts real replies', () => {
+  assert.equal(isUsableReply('placeholder'), false);
+  assert.equal(isUsableReply(''), false);
+  assert.equal(isUsableReply('...'), false);
+  assert.equal(isUsableReply('reply to the customer'), false);
+  assert.equal(isUsableReply('Здравствуйте! Мы передали ваше обращение в службу безопасности.'), true);
+  assert.equal(isUsableReply('Саламатсызбы! Сиздин кайрылууңуз кабыл алынды, жакында жооп беребиз.'), true);
 });

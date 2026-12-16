@@ -28,7 +28,7 @@ There are three entry points. A UI Kit **issue panel** analyses the ticket in on
 - A **deterministic layer** runs before the LLM. It handles language identification from distinctive letters (ң ө ү for Kyrgyz, ә ұ і for Kazakh, ӣ ӯ ҷ for Tajik, ў and oʻ/gʻ for Uzbek) and function words, urgency, fraud and abuse keywords in six languages, and Luhn-validated card masking plus phone masking before text reaches the LLM.
 - The LLM returns strict JSON. A tolerant parser extracts it, enums are validated, and the result is merged with the heuristics. Heuristics can raise risk but never lower it.
 - Results are stored as a Jira **issue entity property**, so the panel, the agent and automation share one analysis. Comments are written in ADF and use the JSM internal-note property.
-- 31 unit tests with `node:test` cover the pure logic.
+- 32 unit tests with `node:test` cover the pure logic.
 
 ## Challenges we ran into
 - **Telling closely related languages apart.** Kyrgyz and Kazakh share ң, ө and ү. Uzbek and Tajik share қ, ғ and ҳ. Uzbek also appears in two scripts. I combined unique letters, letters a language never uses, and function words, then added a separate Russian code-switching check so that mixed tickets are labelled correctly.

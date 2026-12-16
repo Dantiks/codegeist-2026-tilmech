@@ -3,7 +3,7 @@ import { detectLanguage } from '../lib/langDetect.js';
 import { maskPII, scanSignals } from '../lib/signals.js';
 import { buildTriageMessages } from '../lib/prompt.js';
 import {
-  extractJson, responseText, normaliseAnalysis, mergeAnalysis, heuristicAnalysis,
+  extractJson, responseText, normaliseAnalysis, mergeAnalysis, heuristicAnalysis, isUsableReply,
 } from '../lib/analysis.js';
 
 // Sonnet-class for translation quality in lower-resource languages;
@@ -29,6 +29,7 @@ export async function triage({ summary, description }) {
     try {
       const resp = await chat({ model, messages, max_completion_tokens: 2000 });
       const parsed = normaliseAnalysis(extractJson(responseText(resp)));
+      if (!isUsableReply(parsed.reply.text)) throw new Error('model returned an empty or placeholder reply');
       const merged = mergeAnalysis(parsed, detected, signals);
       merged.model = model;
       return merged;

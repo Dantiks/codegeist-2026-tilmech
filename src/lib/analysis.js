@@ -142,3 +142,11 @@ export function analysisToAdf(a) {
     ['Reply back-translation (EN)', a.replyEn],
   ]);
 }
+
+/** A drafted reply is usable only if it is real text, not a stub such as "placeholder" or "...". */
+export function isUsableReply(text) {
+  const t = String(text || '').trim();
+  if (t.length < 20) return false;
+  if (/^(placeholder|todo|tbd|n\/a|reply to the customer|\.{3,}|…)$/i.test(t)) return false;
+  return (t.match(/\p{L}/gu) || []).length >= 10;
+}
