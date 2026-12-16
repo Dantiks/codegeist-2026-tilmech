@@ -9,7 +9,7 @@ Tilmech: multilingual ticket interpreter for Central Asia
 Understand, triage and answer support tickets written in Kyrgyz, Russian, Uzbek, Kazakh and Tajik, right inside Jira Service Management, with a Rovo agent and Forge LLMs.
 
 ## Inspiration
-I live in Bishkek and build speech and text tools for Central Asian languages. One is production speech-to-text for Kyrgyz, Tajik and Uzbek (TilTap). The other is a Kyrgyz/Russian moderation bot for hate speech and disinformation (MediaMap). Building them showed me how support works here: customers write in whatever language is natural to them, often Kyrgyz or Uzbek mixed with Russian. Agents, escalation engineers and outsourced vendors frequently can't read all of it. Tickets wait for "the person who speaks Uzbek", and an urgent message like "someone from your security service asked for my SMS code" can sit in the queue like any other. I wanted Jira Service Management to understand these tickets the moment they arrive.
+I live in Bishkek and build speech and text tools for Central Asian languages: an open Whisper benchmark for Kyrgyz speech recognition and a voice-to-text Telegram bot for six languages. Building them showed me how support works here: customers write in whatever language is natural to them, often Kyrgyz or Uzbek mixed with Russian. Agents, escalation engineers and outsourced vendors frequently can't read all of it. Tickets wait for "the person who speaks Uzbek", and an urgent message like "someone from your security service asked for my SMS code" can sit in the queue like any other. I wanted Jira Service Management to understand these tickets the moment they arrive.
 
 ## What it does
 Tilmech is a Forge app for Jira Service Management and Jira. For every ticket it:

@@ -1,6 +1,6 @@
 # Demo video: shot list and voiceover (target 2:45, hard limit 3:00)
 
-Before recording: deploy the app, install it on the dev site, and create a JSM project ("Support", key `SUP`). Create the three sample tickets below through the customer portal or as issues **after** the app is installed, so the auto-triage trigger runs on them. Record at 1080p and zoom the browser to about 125%.
+Before recording: deploy the app, install it on the dev site, and create a JSM project ("Customer Support", key `HELP`, already created with the 3 tickets HELP-1..3). Create the three sample tickets below through the customer portal or as issues **after** the app is installed, so the auto-triage trigger runs on them. Record at 1080p and zoom the browser to about 125%.
 
 | # | Time | Screen | Voiceover |
 |---|---|---|---|

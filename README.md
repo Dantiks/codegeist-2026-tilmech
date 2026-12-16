@@ -108,7 +108,7 @@ Notes:
 
 ## Author
 
-Daniel Amanov, Bishkek, Kyrgyzstan. Freelance AI/LLM and bot engineer. He builds production speech-to-text for Kyrgyz, Tajik and Uzbek ([TilTap](https://tiltap.kg)) and a Kyrgyz/Russian hate-speech and disinformation moderation bot (MediaMap).
+Daniel Amanov, Bishkek, Kyrgyzstan. Freelance AI/LLM and bot engineer. He built an open Whisper benchmark for Kyrgyz speech recognition ([kyrgyz-stt-benchmark](https://github.com/Dantiks/kyrgyz-stt-benchmark)) and a multilingual voice-to-text Telegram bot ([tg-voice-to-text-bot](https://github.com/Dantiks/tg-voice-to-text-bot)).
 
 ## License
 

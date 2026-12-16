@@ -15,7 +15,9 @@ modules:
   rovo:agent:
     - key: tilmech-agent
       name: Tilmech Ticket Interpreter
-      description: Understands support tickets written in Kyrgyz, Russian, Uzbek, Kazakh, Tajik or English. Translates, summarises, triages and drafts replies in the customer's language.
+      description: Understands support tickets written in Kyrgyz, Russian, Uzbek,
+        Kazakh, Tajik or English. Translates, summarises, triages and drafts
+        replies in the customer's language.
       prompt: resource:agent-prompt;prompt.txt
       conversationStarters:
         - Analyse this ticket and tell me what the customer wants
@@ -31,23 +33,20 @@ modules:
       name: Analyse multilingual ticket
       function: analyse-ticket-fn
       actionVerb: GET
-      description: |
-        Detects the language of a Jira or Jira Service Management ticket (Kyrgyz, Russian,
-        Uzbek, Kazakh, Tajik, English), returns an English summary and translation,
-        category, urgency, abuse/fraud/personal-data flags and a suggested reply in the
-        customer's language. Use whenever the user asks about a ticket's content,
-        language, urgency or wants a reply drafted.
+      description: Detects a ticket's language (Kyrgyz, Russian, Uzbek, Kazakh, Tajik, English) and returns an English summary, category, urgency, fraud/abuse/PII flags and a suggested reply in the customer's language.
       inputs:
         issueKey:
           title: Issue key
           type: string
           required: false
-          description: The key of the ticket, for example SUP-42. If omitted, the ticket currently open is used.
+          description: The key of the ticket, for example SUP-42. If omitted, the ticket
+            currently open is used.
         refresh:
           title: Refresh
           type: boolean
           required: false
-          description: Set to true to re-run the analysis instead of using the cached result.
+          description: Set to true to re-run the analysis instead of using the cached
+            result.
     - key: post-triage-note
       name: Add triage note to ticket
       function: post-triage-note-fn
@@ -61,7 +60,8 @@ modules:
           title: Issue key
           type: string
           required: false
-          description: The key of the ticket, for example SUP-42. If omitted, the ticket currently open is used.
+          description: The key of the ticket, for example SUP-42. If omitted, the ticket
+            currently open is used.
 
   # 3. Auto-triage every new ticket (labels + internal note for fraud/critical)
   trigger:
@@ -97,7 +97,7 @@ resources:
 app:
   runtime:
     name: nodejs22.x
-  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000000  # placeholder, replaced by `forge register`
+  id: ari:cloud:ecosystem::app/a1e13cc6-65dc-456b-9449-a536ad56df45
 
 permissions:
   scopes:
