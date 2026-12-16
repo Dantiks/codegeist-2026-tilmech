@@ -4,6 +4,8 @@
 
 Built for **Codegeist 2026** (Atlassian x Devpost).
 
+**Demo video (2.5 min):** https://youtu.be/kF7HzNDYnHY
+
 ## The problem
 
 Banks, telecoms, e-commerce and government services in Kyrgyzstan, Uzbekistan, Kazakhstan and Tajikistan get support requests in several languages. Agents usually speak one or two of them. Escalation teams, vendors and outsourced engineers often only read English. As a result:
